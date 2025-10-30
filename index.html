@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Enciclopedia XR — Realidad Virtual, Aumentada y Extendida (Extenso)</title>
+  <meta name="description" content="Enciclopedia extensa sobre VR, AR y XR. Contenido técnico, histórico, práctico, guías de desarrollo, casos de uso, optimización, ética, normativa, mercados y recursos." />
+  <style>
+    /* --------------------------------------------- */
+    /* Estilos generales                               */
+    /* --------------------------------------------- */
+    :root{
+      --bg1:#061126;
+      --bg2:#0b2545;
+      --card:rgba(255,255,255,0.03);
+      --accent:#00bcd4;
+      --muted:rgba(255,255,255,0.78);
+      --radius:12px;
+      --maxw:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:#eaf6ff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.55;
+      padding:26px;
+    }
+
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:22px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+
+    header{display:flex;gap:18px;align-items:center}
+    .logo{width:84px;height:84px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c4dff);display:grid;place-items:center;font-weight:700}
+    h1{margin:0;font-size:26px}
+    .lead{color:var(--muted);margin-top:6px}
+
+    nav.toc{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+    nav.toc a{background:var(--card);padding:8px 12px;border-radius:999px;text-decoration:none;color:inherit;font-size:13px}
+
+    main{display:grid;grid-template-columns:1fr 340px;gap:20px;margin-top:18px}
+    @media (max-width:1000px){main{grid-template-columns:1fr}}
+
+    article.card{background:transparent;padding:0}
+    section.card{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));padding:18px;border-radius:var(--radius);border:1px solid rgba(255,255,255,0.03);margin-bottom:14px}
+
+    h2{margin-top:0}
+    p{color:rgba(255,255,255,0.92)}
+    ul,ol{margin:8px 0 12px 20px}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{padding:8px;border-bottom:1px solid rgba(255,255,255,0.03);text-align:left}
+    th{color:var(--muted)}
+
+    pre{background:#021428;padding:12px;border-radius:8px;overflow:auto}
+    code{background:rgba(255,255,255,0.03);padding:2px 6px;border-radius:6px}
+
+    .media{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .media img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+
+    iframe.video{width:100%;height:200px;border-radius:8px;border:0}
+
+    aside .card{position:sticky;top:26px}
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);margin-right:6px}
+
+    .contact-form input,.contact-form textarea{width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#7c4dff);color:#021428;border:none;cursor:pointer;margin-top:10px}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+
+    /* small screens */
+    @media (max-width:600px){.media{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">XR</div>
+      <div>
+        <h1>Enciclopedia XR — Realidad Virtual, Aumentada y Extendida (Extenso)</h1>
+        <div class="lead">Documento extenso pensado para lectura, referencia y uso como plantilla. Contiene: teoría, práctica, ejemplos de código, listas de recursos, bibliografía y contacto.</div>
+        <nav class="toc" aria-label="Índice rápido">
+          <a href="#introduccion">Introducción</a>
+          <a href="#historia">Historia</a>
+          <a href="#timeline">Línea de tiempo</a>
+          <a href="#hardware">Hardware</a>
+          <a href="#sensores">Sensores & calibración</a>
+          <a href="#software">Software & Motores</a>
+          <a href="#openxr">OpenXR & WebXR</a>
+          <a href="#desarrollo">Guía de desarrollo</a>
+          <a href="#ux">UX & Accesibilidad</a>
+          <a href="#optimizacion">Optimización</a>
+          <a href="#casos">Casos de uso</a>
+          <a href="#etica">Ética</a>
+          <a href="#mercado">Mercado</a>
+          <a href="#glosario">Glosario</a>
+          <a href="#bibliografia">Bibliografía</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <article class="card">
+
+        <!-- 1. INTRODUCCIÓN -->
+        <section id="introduccion" class="card">
+          <h2>1. Introducción</h2>
+          <p>Las tecnologías XR (VR, AR y MR) permiten la creación de experiencias inmersivas y aumentadas que modifican cómo interactuamos con la información y con otros. XR engloba la mayoría de tecnologías que combinan el mundo físico con contenido digital.</p>
+          <p>Objetivos del documento:</p>
+          <ul>
+            <li>Proveer una referencia técnica y práctica para profesionales y estudiantes.</li>
+            <li>Documentar metodologías de diseño, desarrollo y despliegue.</li>
+            <li>Ofrecer recursos y enlaces para profundizar en cada tópico.</li>
+          </ul>
+        </section>
+
+        <!-- 2. HISTORIA -->
+        <section id="historia" class="card">
+          <h2>2. Historia — orígenes y evolución</h2>
+          <p>La historia de XR es rica y se puede dividir en eras por avances tecnológicos y culturales. A continuación se describen las etapas con ejemplos representativos.</p>
+
+          <h3>2.1 Orígenes tempranos (años 50–70)</h3>
+          <p>Inventos como el Sensorama de Morton Heilig (1962) y el HMD de Ivan Sutherland (1968) marcaron los inicios. Estos primeros dispositivos eran costosos y experimentales.</p>
+
+          <h3>2.2 Desarrollo y simulación (años 80–90)</h3>
+          <p>En estas décadas, la investigación se concentró en simuladores militares, sistemas de entrenamiento y laboratorios universitarios. También surgieron los primeros intentos comerciales con equipos inmensos y caros.</p>
+
+          <h3>2.3 Renacimiento comercial (2010s)</h3>
+          <p>El lanzamiento de Oculus Rift, HTC Vive y PSVR llevó la VR a consumidores y desarrolladores independientes. Paralelamente, AR se benefited con la llegada de smartphones y SDK móviles.</p>
+
+          <h3>2.4 Consolidación y convergencia (2020s — presente)</h3>
+          <p>La mejora de sensores, GPUs y transmisión (5G) impulsó dispositivos más ligeros y experiencias con menor latencia. Tecnologías como OpenXR y WebXR también han ayudado a estandarizar la creación de contenido.</p>
+        </section>
+
+        <!-- 3. TIMELINE -->
+        <section id="timeline" class="card">
+          <h2>3. Línea de tiempo detallada</h2>
+          <p>Esta línea de tiempo muestra hitos técnicos, comerciales y culturales.</p>
+          <table>
+            <thead><tr><th>Año</th><th>Hito</th></tr></thead>
+            <tbody>
+              <tr><td>1962</td><td>Sensorama — experiencia multisensorial temprana (Morton Heilig).</td></tr>
+              <tr><td>1968</td><td>Ivan Sutherland desarrolla 'The Sword of Damocles', primer prototipo HMD.</td></tr>
+              <tr><td>1970s–1990s</td><td>Investigación militar y universitaria: simuladores, seguimiento óptico y sistemas de control.</td></tr>
+              <tr><td>1992</td><td>Publicado el término 'virtual reality' en la cultura popular.</td></tr>
+              <tr><td>2010</td><td>Nacimiento del moderno ecosistema VR: aparición de Oculus Rift (kickstarter 2012).</td></tr>
+              <tr><td>2016</td><td>Pokémon Go muestra el potencial masivo de AR en dispositivos móviles.</td></tr>
+              <tr><td>2017–2025</td><td>Progresos en AR eyewear, HoloLens iteraciones, y aparición de dispositivos de realidad mixta de consumo.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- 4. HARDWARE -->
+        <section id="hardware" class="card">
+          <h2>4. Hardware: dispositivos, sensores y accesorios</h2>
+
+          <h3>4.1 Clasificación de dispositivos</h3>
+          <ul>
+            <li><strong>Standalone:</strong> visores autónomos con CPU/GPU integradas (ej. Meta Quest, Pico).</li>
+            <li><strong>PC-tethered:</strong> requieren PC potente (ej. Valve Index, HTC Vive Pro).</li>
+            <li><strong>Mobile-based:</strong> uso en smartphones con ar-sdk (ARKit/ARCore).</li>
+            <li><strong>Optical see-through glasses:</strong> Microsoft HoloLens, Magic Leap.</li>
+            <li><strong>Accessories:</strong> guantes hápticos, trajes de retroalimentación, cámaras 360º, estaciones de seguimiento externas.</li>
+          </ul>
+
+          <h3>4.2 Componentes principales de un visor</h3>
+          <ol>
+            <li>Pantallas (OLED/LCOS) con fresnel o lentes asféricas para cada ojo.</li>
+            <li>Sistema óptico para colimar la imagen al ojo y proporcionar FOV (field of view).</li>
+            <li>IMU (Inertial Measurement Unit): acelerómetro + giroscopio (y a veces magnetómetro).</li>
+            <li>Cámaras para tracking (inside-out) o emisores externos para sistemas outside-in.</li>
+            <li>Sistemas de audio espacial y micrófonos para captura ambiental.</li>
+          </ol>
+
+          <h3>4.3 Diseño ergonómico</h3>
+          <p>El peso, la distribución del mismo (centro de gravedad), ventilación y ajuste óptico son críticos. Los diseñadores buscan reducir el peso frontal y permitir ajuste interpupilar (IPD).</p>
+
+          <h3>4.4 Sensores avanzados</h3>
+          <p>Algunos visores modernos integran LiDAR o sensores ToF (Time-of-Flight) para reconstrucción de profundidad y mapeo de la escena en tiempo real.</p>
+        </section>
+
+        <!-- 5. SENSORES & CALIBRACIÓN -->
+        <section id="sensores" class="card">
+          <h2>5. Sensores, calibración y fusión de datos</h2>
+
+          <h3>5.1 Principales sensores</h3>
+          <ul>
+            <li>IMU (acelerómetro, giroscopio, magnetómetro): medición de orientación y movimientos rápidos.</li>
+            <li>Cámaras RGB y RGB-D para visual odometry y SLAM.</li>
+            <li>LiDAR/ToF para profundidad y reconstrucción precisa.</li>
+            <li>Sensores de presión y fuerza en controladores y guantes.</li>
+          </ul>
+
+          <h3>5.2 Calibración y sincronización</h3>
+          <p>La calidad del tracking depende de sincronizar sensores, calibrar las matrices intrínsecas/extrínsecas de cámaras y compensar sesgos de IMU. La calibración temporal (timestamp alignment) es crítica para fusión sensor-fusión estable.</p>
+
+          <h3>5.3 Algoritmos comunes</h3>
+          <ul>
+            <li>Visual-Inertial Odometry (VIO) — combina IMU y visión para robustez.</li>
+            <li>SLAM basado en feature-matching (ORB-SLAM, LSD-SLAM) o en aprendizaje profundo.</li>
+            <li>Pose graph optimization y bundle adjustment para mapear grandes espacios.</li>
+          </ul>
+        </section>
+
+        <!-- 6. SOFTWARE & MOTORES -->
+        <section id="software" class="card">
+          <h2>6. Software, motores y librerías</h2>
+
+          <h3>6.1 Motores de alto nivel</h3>
+          <ul>
+            <li><strong>Unity:</strong> muy usado en VR/AR por su facilidad, XR Interaction Toolkit, y amplio ecosistema.</li>
+            <li><strong>Unreal Engine:</strong> ideal para gráficos de alta fidelidad; blueprints para prototipado rápido.</li>
+            <li><strong>Godot (emergente):</strong> soporte experimental para XR y comunidad en crecimiento.</li>
+          </ul>
+
+          <h3>6.2 Librerías web</h3>
+          <ul>
+            <li><strong>Three.js:</strong> renderizado 3D en la web; combinado con WebXR para experiencias inmersivas.</li>
+            <li><strong>A-Frame:</strong> framework declarativo basado en three.js para crear escenas VR con HTML-like syntax.</li>
+            <li><strong>Babylon.js:</strong> motor 3D con soporte WebXR y caracteristicas avanzadas.</li>
+          </ul>
+
+          <h3>6.3 Middleware y herramientas</h3>
+          <ul>
+            <li>OpenXR (Khronos) — especificación para interoperabilidad entre runtimes y dispositivos.</li>
+            <li>ARKit / ARCore — frameworks nativos para AR en iOS y Android respectivamente.</li>
+            <li>SDKs de fabricantes: Meta, Valve, HTC, Microsoft (HoloLens), Magic Leap.</li>
+          </ul>
+        </section>
+
+        <!-- 7. OPENXR & WEBXR -->
+        <section id="openxr" class="card">
+          <h2>7. OpenXR, WebXR y estándares</h2>
+
+          <h3>7.1 OpenXR</h3>
+          <p>OpenXR es una API estandarizada que permite a los desarrolladores escribir código que funcione en múltiples dispositivos y runtimes sin reescribir la lógica de bajo nivel.</p>
+
+          <h3>7.2 WebXR</h3>
+          <p>WebXR Device API facilita ejecutar experiencias XR directamente desde el navegador. Para desarrollar con WebXR se recomienda usar three.js o Babylon.js y servir sobre HTTPS.</p>
+
+          <h3>7.3 Formatos de intercambio</h3>
+          <ul>
+            <li>glTF / GLB — formato ligero y optimizado para transmisión de modelos 3D.</li>
+            <li>USD / USDZ — Universa Scene Description, usado en ecosistemas como Apple para AR.</li>
+          </ul>
+        </section>
+
+        <!-- 8. GUIA DE DESARROLLO -->
+        <section id="desarrollo" class="card">
+          <h2>8. Guía de desarrollo — desde el prototipo hasta la producción</h2>
+
+          <h3>8.1 Planificación</h3>
+          <ol>
+            <li>Definir objetivos y métricas de éxito (KPIs): tiempo de tarea, precisión, satisfacción.</li>
+            <li>Seleccionar plataforma objetivo: móvil, standalone, PC, gafas empresariales.</li>
+            <li>Analizar restricciones de hardware y presupuesto.</li>
+          </ol>
+
+          <h3>8.2 Prototipado rápido</h3>
+          <p>Usar herramientas de prototipado: mockups 2D, prototipos interactivos en Unity/Unreal, o escenas WebXR rápidas con A-Frame.</p>
+
+          <h3>8.3 Testing con usuarios</h3>
+          <p>Realizar pruebas de usabilidad en fases: concepto, alfa, beta. Medir náuseas, presencia, facilidad de uso y rendimiento.</p>
+
+          <h3>8.4 Deployment</h3>
+          <p>Distribución en stores (App Store, Google Play, tiendas de fabricantes) o mediante distribución empresarial y web (WebXR). Preparar política de privacidad y cumplimiento legal.</p>
+        </section>
+
+        <!-- 9. UX Y ACCESIBILIDAD -->
+        <section id="ux" class="card">
+          <h2>9. UX, interacción y accesibilidad en XR</h2>
+
+          <h3>9.1 Principios de UX para XR</h3>
+          <ul>
+            <li>Previsibilidad: las acciones deben tener resultados comprensibles.</li>
+            <li>Control: el usuario debe sentirse en control del movimiento y la interacción.</li>
+            <li>Consistencia: mantener metáforas reconocibles y patrones de interacción comunes.</li>
+            <li>Comodidad: evitar movimientos que provoquen mareo, preferir teletransporte o locomoción asistida.</li>
+          </ul>
+
+          <h3>9.2 Accesibilidad</h3>
+          <p>Considerar usuarios con discapacidades visuales, auditivas o motrices. Proveer modos alternativos de interacción, subtítulos, control por voz y interfaces simplificadas.</p>
+
+          <h3>9.3 Localización y diversidad cultural</h3>
+          <p>Diseñar para diferentes idiomas y referencias culturales. Evitar metáforas que no sean universales.</p>
+        </section>
+
+        <!-- 10. OPTIMIZACIÓN -->
+        <section id="optimizacion" class="card">
+          <h2>10. Optimización y rendimiento</h2>
+
+          <h3>10.1 Renderizado</h3>
+          <ul>
+            <li>Foveated rendering — reducir resolución fuera del punto de mirada.</li>
+            <li>Bake lighting donde sea posible para ahorro en tiempo real.</li>
+            <li>Instancing y GPU instancing para objetos repetidos.</li>
+          </ul>
+
+          <h3>10.2 Gestión de assets</h3>
+          <ul>
+            <li>Texturas en atlas para reducir llamadas de draw.</li>
+            <li>LODs (Levels of Detail) para modelos 3D.</li>
+            <li>Compresión de texturas (ETC2, ASTC según plataforma).</li>
+          </ul>
+
+          <h3>10.3 CPU y memoria</h3>
+          <p>Profilar scripts, evitar garbage collection frecuente, y usar pooling de objetos para evitar costosos instanciados en tiempo de ejecución.</p>
+        </section>
+
+        <!-- 11. CASOS DE USO -->
+        <section id="casos" class="card">
+          <h2>11. Casos de uso y estudios de caso exhaustivos</h2>
+
+          <h3>11.1 Medicina — formación y apoyo en cirugía</h3>
+          <p>Ejemplo detallado: Simulador de laparoscopia en VR con feedback háptico. Objetivos: reducir error en residentes, replicar condiciones de quirófano y medir tiempo de reacción ante complicaciones.</p>
+
+          <h3>11.2 Industria — mantenimiento remoto</h3>
+          <p>AR para guiar técnicos en sitio: overlay de instrucciones, verificación de piezas y checklist interactiva sincronizada con un sistema ERP.</p>
+
+          <h3>11.3 Educación — laboratorios virtuales</h3>
+          <p>Laboratorios de química en VR: manipulación segura de sustancias virtuales, reproducibilidad de experimentos y evaluación automática.</p>
+
+          <h3>11.4 Retail — probadores virtuales</h3>
+          <p>Probadores AR para ropa y muebles permiten reducir devoluciones y mejorar la conversión online.</p>
+
+          <h3>11.5 Social y entretenimiento</h3>
+          <p>Mundos virtuales persistentes para conciertos, eventos y colaboración a distancia con avatares y espacios interactivos.</p>
+        </section>
+
+        <!-- 12. ÉTICA, PRIVACIDAD Y REGULACIÓN -->
+        <section id="etica" class="card">
+          <h2>12. Ética, privacidad y regulación</h2>
+          <p>XR plantea retos únicos: mapeo espacial de lugares privados, captura continua de audio y video, y biometría derivada de tracking ocular o gestual.</p>
+
+          <h3>12.1 Principios éticos</h3>
+          <ul>
+            <li>Privacidad por diseño.</li>
+            <li>Minimizar la recolección de datos personales.</li>
+            <li>Transparencia en el uso de IA y algoritmos.</li>
+            <li>Consentimiento informado y revocable.</li>
+          </ul>
+
+          <h3>12.2 Consideraciones legales</h3>
+          <p>Dependiendo de la jurisdicción, pueden aplicar leyes de protección de datos (como GDPR), normas sobre dispositivos médicos, y regulaciones específicas para captación biométrica.</p>
+        </section>
+
+        <!-- 13. MERCADO Y ECONOMÍA -->
+        <section id="mercado" class="card">
+          <h2>13. Mercado, modelos de negocio y adopción</h2>
+          <p>Modelos de negocio en XR: venta directa de hardware, licencias de software, SaaS para plataformas empresariales, marketplaces de contenido, y servicios profesionales (consultoría/producción).</p>
+
+          <h3>13.1 Barreras a la adopción</h3>
+          <ul>
+            <li>Costo del hardware.</li>
+            <li>Fragmentación de plataformas.</li>
+            <li>Necesidad de casos de uso claros con ROI medible.</li>
+          </ul>
+
+          <h3>13.2 Oportunidades</h3>
+          <ul>
+            <li>Medicina y salud mental.</li>
+            <li>Formación industrial y simuladores.</li>
+            <li>Retail y comercio experiencial.</li>
+          </ul>
+        </section>
+
+        <!-- 14. GLOSARIO -->
+        <section id="glosario" class="card">
+          <h2>14. Glosario — términos clave</h2>
+          <dl>
+            <dt>XR</dt><dd>Realidad extendida — término paraguas para VR, AR y MR.</dd>
+            <dt>HMD</dt><dd>Head Mounted Display — visor montado en la cabeza.</dd>
+            <dt>IPD</dt><dd>Interpupillary Distance — distancia entre pupilas que ajusta los lentes del visor.</dd>
+            <dt>SLAM</dt><dd>Simultaneous Localization And Mapping — técnica para mapear y localizarse.</dd>
+            <dt>VIO</dt><dd>Visual-Inertial Odometry — fusión de IMU y visión para posicionamiento.</dd>
+          </dl>
+        </section>
+
+        <!-- 15. BIBLIOGRAFÍA Y RECURSOS -->
+        <section id="bibliografia" class="card">
+          <h2>15. Bibliografía, papers y recursos avanzados</h2>
+          <p>Lista parcial de lecturas recomendadas (artículos, libros y repositorios):</p>
+          <ul>
+            <li>Artículos clave sobre SLAM: ORB-SLAM, LSD-SLAM, DSO.</li>
+            <li>Trabajos sobre foveated rendering y eye-tracking.</li>
+            <li>Revisiones sistemáticas sobre VR en terapia para fobias y PTSD.</li>
+            <li>Documentación oficial: OpenXR, WebXR, ARKit, ARCore.</li>
+            <li>Repositorios: ScanNet (3D reconstruction), KITTI (visual odometry), COCO (dataset de visión).</li>
+          </ul>
+
+          <h3>15.1 Conferencias y comunidades</h3>
+          <ul>
+            <li>IEEE VR</li>
+            <li>ISMAR</li>
+            <li>SIGGRAPH</li>
+            <li>XR-related meetups y grupos en GitHub/Discord</li>
+          </ul>
+        </section>
+
+        <!-- 16. EJEMPLOS DE CÓDIGO EXTENSOS -->
+        <section id="codigo" class="card">
+          <h2>16. Ejemplos de código — plantillas y fragmentos</h2>
+
+          <h3>16.1 Plantilla mínima WebXR (JS) — explicación</h3>
+          <p>Este ejemplo sirve para detectar soporte WebXR y solicitar una sesión inmersiva. Requiere HTTPS y un navegador compatible.</p>
+          <pre><code>// Plantilla mínima WebXR (pseudocódigo)
+if (navigator.xr) {
+  navigator.xr.isSessionSupported('immersive-vr').then((supported) => {
+    if (supported) {
+      // solicitar sesión y configurar render loop
+      navigator.xr.requestSession('immersive-vr', {optionalFeatures: ['local-floor', 'bounded-floor']}).then(onSessionStarted);
+    }
+  });
+} else {
+  console.log('WebXR no disponible en este navegador');
+}
+
+function onSessionStarted(session) {
+  // iniciar renderer (three.js recomendado), crear reference space y loop de frame
+}
+          </code></pre>
+
+          <h3>16.2 Fragmento Unity C# — iniciar sesión OpenXR y detectar dispositivos</h3>
+          <pre><code>// Unity (C#) pseudocódigo
+using UnityEngine;
+using UnityEngine.XR;
+
+public class XRDetect : MonoBehaviour {
+  void Start() {
+    var subsystems = new List<XRDisplaySubsystem>();
+    SubsystemManager.GetInstances(subsystems);
+    foreach (var s in subsystems) Debug.Log("XR display: " + s.SubsystemDescriptor.id);
+  }
+}
+          </code></pre>
+
+          <h3>16.3 Buenas prácticas de assets</h3>
+          <ul>
+            <li>Usar formatos glTF para web, FBX/OBJ para importación a motores.</li>
+            <li>Optimizar meshes con decimation y usar normales baked cuando sea posible.</li>
+          </ul>
+        </section>
+
+        <!-- 17. FAQ DETALLADO -->
+        <section id="faq" class="card">
+          <h2>17. Preguntas frecuentes (extenso)</h2>
+
+          <h3>¿Qué equipo necesito para desarrollar?</h3>
+          <p>Depende de la plataforma objetivo. Para WebXR basta un ordenador y un visor compatible o modo emulación. Para desarrollo nativo en PC/High-end VR se recomienda un PC con GPU potente (RTX series), CPU moderna, y casco con tracking de alta calidad.</p>
+
+          <h3>¿Cuál es la diferencia entre OpenXR y WebXR?</h3>
+          <p>OpenXR es una API nativa pensada para interoperabilidad entre runtimes y dispositivos nativos. WebXR es para experiencias ejecutadas en el navegador. Ambos pueden complementarse: usar OpenXR en la capa nativa y exponer capacidades a la web mediante runtimes o polyfills.</p>
+        </section>
+
+        <!-- 18. CHECKLIST PARA LANSAMIENTO -->
+        <section id="checklist" class="card">
+          <h2>18. Checklist antes de publicar una experiencia XR</h2>
+          <ol>
+            <li>Probar en dispositivos objetivo y con usuarios reales.</li>
+            <li>Verificar rendimiento: mantener target FPS, evitar GC spikes.</li>
+            <li>Incluir política de privacidad y consentimiento para datos sensibles.</li>
+            <li>Proveer documentación de uso y accesibilidad.</li>
+            <li>Revisar compatibilidad con stores y políticas de publicación.</li>
+          </ol>
+        </section>
+
+        <!-- 19. ANEXOS: MODELOS DE NEGOCIO -->
+        <section id="anexos" class="card">
+          <h2>19. Anexos — modelos de negocio y propuestas de valor</h2>
+          <p>Modelos comunes: licenciamiento B2B, suscripción SaaS para plataformas colaborativas, venta de contenido premium y servicios de consultoría. Ejemplos de propuestas de valor por sector incluidos.</p>
+
+          <h3>19.1 Plantilla de propuesta</h3>
+          <pre><code>1. Resumen ejecutivo
+2. Problema del cliente
+3. Solución XR propuesta
+4. Alcance y entregables
+5. Cronograma y costos
+6. Métricas de éxito
+</code></pre>
+        </section>
+
+        <!-- 20. CONTACTO (DETALLADO) -->
+        <section id="contacto" class="card">
+          <h2>20. Contacto y colaboración</h2>
+          <p>Si deseas colaborar, contratar consultoría o solicitar formación, completa el formulario o usa los datos directos. Incluye opciones para partners, prensa y soporte técnico.</p>
+
+          <div class="contact-form">
+            <label>Nombre</label>
+            <input type="text" id="name" placeholder="Tu nombre">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="tu@correo.com">
+            <label>Organización</label>
+            <input type="text" id="org" placeholder="Empresa / Institución">
+            <label>Asunto</label>
+            <input type="text" id="subject" placeholder="Asunto breve">
+            <label>Mensaje</label>
+            <textarea id="message" rows="6" placeholder="Escribe tu mensaje aquí..."></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" onclick="sendMail()">Enviar por email</button>
+              <button class="btn" onclick="downloadJSON()">Exportar como JSON</button>
+            </div>
+          </div>
+
+          <p style="margin-top:10px">Contacto directo: <a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a> · Tel: +503 7000-0000</p>
+
+          <script>
+            function sendMail(){
+              const name = document.getElementById('name').value || 'Sin nombre';
+              const email = document.getElementById('email').value || 'no-email@example.com';
+              const subject = encodeURIComponent(document.getElementById('subject').value || 'Contacto desde Enciclopedia XR');
+              const body = encodeURIComponent('Nombre: '+name+'
+Email: '+email+'
+Organización: '+document.getElementById('org').value+'
+
+'+document.getElementById('message').value);
+              window.location.href = 'mailto:contacto@ejemplo.com?subject='+subject+'&body='+body;
+            }
+            function downloadJSON(){
+              const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                org: document.getElementById('org').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toISOString()
+              };
+              const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = 'contacto_xr_'+Date.now()+'.json';
+              a.click();
+              URL.revokeObjectURL(url);
+            }
+          </script>
+        </section>
+
+        <!-- 21. EQUIPO Y ROLES -->
+        <section id="equipo" class="card">
+          <h2>21. Roles profesionales y equipo recomendado</h2>
+          <p>Propuesta típica de equipo para proyecto XR (mínimo viable):</p>
+          <ul>
+            <li>Product Manager / Owner</li>
+            <li>UX/UI Designer (especializado en XR)</li>
+            <li>3D Artist / Technical Artist</li>
+            <li>Desarrollador XR (Unity/Unreal/WebXR)</li>
+            <li>QA / Tester (incl. pruebas de confort y accesibilidad)</li>
+            <li>Especialista en DevOps / Build & Release</li>
+          </ul>
+        </section>
+
+        <!-- 22. PLANTILLAS Y RECURSOS ADICIONALES -->
+        <section id="plantillas" class="card">
+          <h2>22. Plantillas y recursos listos para usar</h2>
+          <p>Incluye checklist, templates de user testing, guías de estilo y repositorios recomendados.</p>
+          <ul>
+            <li>Plantilla de test de confort y tolerancia a movimiento.</li>
+            <li>Checklist de optimización para móviles y standalone.</li>
+            <li>Guía de naming y organización de assets 3D.</li>
+            <li>Repositorio de ejemplo: proyecto básico Unity + OpenXR (link a GitHub).</li>
+          </ul>
+        </section>
+
+        <!-- 23. NOTAS FINALES -->
+        <section id="conclusion" class="card">
+          <h2>23. Notas finales</h2>
+          <p>Esta enciclopedia está diseñada como un compendio vivo. Puedes usarla como plantilla, inspirarte para proyectos o como material de referencia. Si quieres que añada ejemplos prácticos: demos WebXR completas, un proyecto Unity listo para compilar, o una sección de empleos del sector, dímelo y lo añado.</p>
+        </section>
+
+      </article>
+
+      <aside>
+        <div class="card">
+          <h3>Multimedia</h3>
+          <div class="media">
+            <img src="https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?q=80&w=1200&auto=format&fit=crop" alt="VR headset">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="AR mobile">
+            <img src="https://images.unsplash.com/photo-1581090465754-7d9d8b6d07d3?q=80&w=1200&auto=format&fit=crop" alt="Research lab">
+          </div>
+          <h4 style="margin-top:10px">Video introductorio</h4>
+          <iframe class="video" src="https://youtu.be/-SevQ6HQlpE?si=tz3B_lmMvc_qoqnQ" title="Introducción VR" allowfullscreen></iframe>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Enlaces rápidos</h3>
+          <ul class="muted">
+            <li><a href="https://developer.oculus.com" target="_blank" rel="noopener">Oculus Developer</a></li>
+            <li><a href="https://developer.apple.com/arkit/" target="_blank" rel="noopener">Apple ARKit</a></li>
+            <li><a href="https://developers.google.com/ar" target="_blank" rel="noopener">Google ARCore</a></li>
+            <li><a href="https://www.khronos.org/openxr/" target="_blank" rel="noopener">OpenXR (Khronos)</a></li>
+            <li><a href="https://immersiveweb.dev/" target="_blank" rel="noopener">Immersive Web (WebXR)</a></li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Suscríbete</h3>
+          <p class="muted">Recibe actualizaciones sobre talleres y recursos.</p>
+          <input placeholder="Tu email" style="width:100%;padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit;margin-top:8px">
+          <button class="btn">Suscribirme</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div>Enciclopedia XR — Documento de referencia generado como plantilla. Revisa licencias de terceros antes de uso comercial.</div>
+      <div style="margin-top:6px" class="muted">¿Deseas que convierta esto en un sitio estático multi-página, o que incorpore demos interactivas y proyectos de ejemplo?</div>
+    </footer>
+  </div>
+</body>
+</html>
+
